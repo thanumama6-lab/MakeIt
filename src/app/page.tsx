@@ -552,8 +552,7 @@ function Contact() {
 
               <div className="grid grid-cols-1 gap-3 sm:gap-4">
                 {[
-                  { icon: Mail, label: 'Transmission', value: 'hello@makeit.ai', color: 'text-emerald-500' },
-                  { icon: Phone, label: 'Frequency', value: '+91 98765 43210', color: 'text-indigo-500' },
+                  { icon: Mail, label: 'Transmission', value: 'makeit.querry@gmail.com', color: 'text-emerald-500' },
                   { icon: Calendar, label: 'The Alignment', value: 'Discovery Session', color: 'text-rose-500' },
                 ].map((item, i) => (
                   <div key={i} className="group flex items-center gap-4 sm:gap-6 p-4 sm:p-6 rounded-[1.5rem] sm:rounded-[2rem] bg-slate-50 hover:bg-white hover:shadow-2xl hover:shadow-slate-200/50 transition-all duration-500 border border-transparent hover:border-slate-100">
