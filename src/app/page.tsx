@@ -513,15 +513,55 @@ function FAQ() {
 function Contact() {
   const { ref, visible } = useInView();
   const [submitted, setSubmitted] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+    
+    try {
+      const response = await fetch('https://hook.eu2.make.com/gaqtlbh2dvh12zfw4hhi1q87hop37e4f', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message
+        })
+      });
+
+      if (response.ok) {
+        setShowSuccess(true);
+        setSubmitted(true);
+        setFormData({ name: '', email: '', message: '' });
+        
+        setTimeout(() => {
+          setShowSuccess(false);
+          setSubmitted(false);
+        }, 5000);
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+    }
   };
 
   return (
     <section id="contact" className="py-20 sm:py-24 md:py-32 bg-white relative overflow-hidden">
+      {/* Success Message */}
+      {showSuccess && (
+        <div className="fixed top-24 right-4 sm:right-8 z-50 animate-fade-in">
+          <div className="bg-emerald-500 text-white px-6 py-3 rounded-full shadow-lg shadow-emerald-500/30 font-semibold text-base sm:text-lg">
+            Initiation transmitted
+          </div>
+        </div>
+      )}
+      
       {/* Immersive Background Elements */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
@@ -588,6 +628,8 @@ function Contact() {
                         type="text"
                         placeholder="Full Name"
                         required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full px-4 sm:px-6 md:px-8 py-3 sm:py-4 md:py-5 rounded-[1rem] sm:rounded-[1.25rem] md:rounded-[1.5rem] bg-slate-100/50 border-none focus:bg-white focus:ring-4 focus:ring-emerald-500/5 outline-none transition-all text-base sm:text-lg placeholder:text-slate-300 font-light"
                       />
                     </div>
@@ -597,6 +639,8 @@ function Contact() {
                         type="email"
                         placeholder="Email Address"
                         required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full px-4 sm:px-6 md:px-8 py-3 sm:py-4 md:py-5 rounded-[1rem] sm:rounded-[1.25rem] md:rounded-[1.5rem] bg-slate-100/50 border-none focus:bg-white focus:ring-4 focus:ring-emerald-500/5 outline-none transition-all text-base sm:text-lg placeholder:text-slate-300 font-light"
                       />
                     </div>
@@ -608,6 +652,8 @@ function Contact() {
                       placeholder="Tell us about the impossible..."
                       rows={4}
                       required
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full px-4 sm:px-6 md:px-8 py-4 sm:py-5 md:py-6 rounded-[1rem] sm:rounded-[1.5rem] md:rounded-[2rem] bg-slate-100/50 border-none focus:bg-white focus:ring-4 focus:ring-emerald-500/5 outline-none transition-all resize-none text-base sm:text-lg placeholder:text-slate-300 font-light"
                     />
                   </div>
